@@ -1,0 +1,51 @@
+#include <iostream>
+#include <vector>
+
+class StudentInfo {
+	long ID_;
+	std::string name_;
+	double GPA_;
+public:
+	StudentInfo() {}
+	StudentInfo(long ID, std::string name, double GPA): 
+		ID_(ID), name_(name), GPA_(GPA) {}
+	void Print() {
+		std::cout << ID_ << ", " << name_ 
+			<< ", " << GPA_ << std::endl;
+	}
+};
+
+int main(void) {
+	char cmd;
+	bool is_running = true;
+	std::vector<StudentInfo> students = {
+		{2026012345, "Alice", 3.5},
+		{2026012346, "Bob", 4.2},
+		{2026012347, "Charlie", 2.7}
+	};
+	std::vector<StudentInfo>::iterator it;
+	long ID;
+	std::string name;
+	double GPA;
+	StudentInfo student;
+	while (is_running) {
+		std::cout << "Command(new, print, quit): ";
+		std::cin >> cmd;
+		switch (cmd) {
+			case 'n':
+				std::cin >> ID >> name >> GPA;
+				student = StudentInfo(ID, name, GPA);
+				students.push_back(student);
+				break;
+			case 'p':
+				for (it = students.begin(); it != students.end(); it++) {
+					it->Print();
+				}
+				break;
+			case 'q':
+				is_running = false;
+				break;
+		}
+	}
+	return 0;
+}
