@@ -1,0 +1,36 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/example02.cpp
+iostream
+-
+point_print.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point_print.h
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point.h
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point_print.cpp
+iostream
+-
+point.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point.h
+point_sum.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point_sum.h
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point_print.h
+point.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point.h
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point_sum.cpp
+point.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point.h
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point_sum.h
+point.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/point.h
+

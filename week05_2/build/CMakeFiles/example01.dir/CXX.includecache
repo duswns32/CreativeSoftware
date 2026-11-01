@@ -1,0 +1,18 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/add.cpp
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/add.h
+
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/example01.cpp
+iostream
+-
+add.h
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/add.h
+

@@ -1,0 +1,7 @@
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/rebuild_cache.dir
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/example05.dir
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/example02.dir
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/edit_cache.dir
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/example01_dbg.dir
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/example04.dir
+/home/wsul/Projects/ITE1015/2025_ite1015_2025012345/week05_2/build/CMakeFiles/example01.dir
