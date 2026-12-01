@@ -11,7 +11,7 @@ public:
 
 int main(void) {
     Book* book;
-
+    
     book = new Book;
     delete book;
 

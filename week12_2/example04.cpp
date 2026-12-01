@@ -1,64 +1,52 @@
 #include <iostream>
-using namespace std;
 
 class Account {
 protected:
-    int principal_amount_;
-    double rate_;
-    int balance_;
-
+	int principal_;
+	double rate_;
+	int balance_;
 public:
-    Account(int amount, double rate) {
-        principal_amount_ = amount;
-        rate_ = rate;
-        balance_ = amount;
-    }
-
-    virtual void AddInterest() = 0;
-
-    int GetBalance() {
-        return balance_;
-    }
-
-    virtual ~Account() {}
+	Account(int principal, double rate) 
+		: principal_(principal), rate_(rate)
+			, balance_(principal_) {
+		}
+	virtual void AddInterest() = 0;
+	int GetBalance() {
+		return balance_;
+	}
 };
 
 class SimpleInterestAccount : public Account {
 public:
-    SimpleInterestAccount(int amount, double rate)
-        : Account(amount, rate) {}
-
-    void AddInterest() override {
-        balance_ += principal_amount_ * rate_;
-    }
+	SimpleInterestAccount(int principal, double rate) 
+		: Account(principal, rate) {}
+	void AddInterest() {
+		balance_ = balance_ + principal_ * rate_;
+	}
 };
 
 class CompoundInterestAccount : public Account {
 public:
-    CompoundInterestAccount(int amount, double rate)
-        : Account(amount, rate) {}
-
-    void AddInterest() override {
-        balance_ += balance_ * rate_;
-    }
+	CompoundInterestAccount(int principal, double rate) 
+		: Account(principal, rate) {}
+	void AddInterest() {
+		balance_ = balance_ + balance_ * rate_;
+	}
 };
 
 int main(void) {
-    int i;
+	SimpleInterestAccount account(10000, 0.04);
+	std::cout << account.GetBalance() << std::endl;
+	account.AddInterest();
+	std::cout << account.GetBalance() << std::endl;
+	account.AddInterest();
+	std::cout << account.GetBalance() << std::endl;
 
-    SimpleInterestAccount account0(10000, 0.1);
-
-    for (i = 0; i < 3; i++) {
-        account0.AddInterest();
-        cout << account0.GetBalance() << endl;
-    }
-
-    CompoundInterestAccount account1(10000, 0.1);
-
-    for (i = 0; i < 3; i++) {
-        account1.AddInterest();
-        cout << account1.GetBalance() << endl;
-    }
-
-    return 0;
+	CompoundInterestAccount account1(10000, 0.04);
+	std::cout << account1.GetBalance() << std::endl;
+	account1.AddInterest();
+	std::cout << account1.GetBalance() << std::endl;
+	account1.AddInterest();
+	std::cout << account1.GetBalance() << std::endl;
+	return 0;
 }

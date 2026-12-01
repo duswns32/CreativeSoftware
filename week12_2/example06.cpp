@@ -1,36 +1,40 @@
 #include <iostream>
-using namespace std;
 
 template<typename T>
-class Parent {
+class A {
 protected:
-    T member_;
+	T member_;
+public:
+	void GetMember() {
+		std::cout << member_ << std::endl;
+	}
 };
 
 template<typename T>
-class Child : public Parent<T> {
-private:
-    T exclusive_;
-
+class B : public A<T> {
+	T execlusive_;
 public:
-    Child() {
-        // member_ = 0;  // Compile Error
+	B(int b) {
+		execlusive_ = 0;
+		//A<T>::member_ = b;
+		this->member_ = b;
+	}
+};
 
-        this->member_ = 0;
-        Parent<T>::member_ = 0;
-
-        exclusive_ = 0;
-    }
-
-    void Print() {
-        cout << this->member_ << endl;
-        cout << exclusive_ << endl;
-    }
+template<typename T>
+class C : public A<int> {
+	T execlusive_;
+public:
+	C(int c) {
+		execlusive_ = 0;
+		A<int>::member_ = c;
+	}
 };
 
 int main(void) {
-    Child<int> child;
-    child.Print();
-
-    return 0;
+	C<int> b1(1);
+	C<int> b2(2);
+	b1.GetMember();
+	b2.GetMember();
+	return 0;
 }

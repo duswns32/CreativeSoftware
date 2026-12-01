@@ -1,68 +1,33 @@
 #include <iostream>
-using namespace std;
 
-class Color {
-private:
-    int r, g, b;
+#include "color4.h"
 
-public:
-    Color(int r = 0, int g = 0, int b = 0)
-        : r(r), g(g), b(b) {}
-
-    Color& operator=(const Color& other) {
-        if (this != &other) {
-            r = other.r;
-            g = other.g;
-            b = other.b;
-        }
-        return *this;
-    }
-
-    Color operator+(const Color& other) const {
-        return Color(r + other.r,
-                     g + other.g,
-                     b + other.b);
-    }
-
-    Color& operator++() {
-        ++r;
-        ++g;
-        ++b;
-        return *this;
-    }
-
-    Color operator++(int) {
-        Color temp = *this;
-        ++r;
-        ++g;
-        ++b;
-        return temp;
-    }
-
-    friend ostream& operator<<(ostream& out, const Color& c);
-};
-
-ostream& operator<<(ostream& out, const Color& c) {
-    out << "r: " << c.r
-        << ", g: " << c.g
-        << ", b: " << c.b;
-    return out;
+std::ostream& operator<<(std::ostream& os, const Color& a) {
+	os << "r: " << a.r_ << ", g: " << a.g_
+		<< ", b: " << a.b_;
+	return os;
 }
 
-int main() {
-    Color a, b, c, d, e;
+int main(void) {
+	Color a, b, c, d, e;
 
-    a = Color(1, 1, 1);
-    a = b = c = d = e;
-    cout << a << endl;
+	a = Color(1, 1, 1);
+	a.Print();
+	a = b = c = d = e;
+	a.Print();
 
-    e = a + b + c + d;
-    cout << e << endl;
+	a = Color(1, 1, 1);
+	b = Color(2, 2, 2);
+	c = Color(3, 3, 3);
+	d = Color(4, 4, 4);
+	e = a + b + c + d;
+	e.Print();
 
-    c = b = a;
-    cout << (e = a++)++ << endl;
-    cout << ++++b << endl;
-    cout << ++(e = c++) << endl;
-
-    return 0;
+	c = b = a;
+	std::cout << (e = a++) << std::endl;
+	std::cout << ++++b << std::endl;
+	std::cout << ++(e = c++) << std::endl;
+	std::cout << e++++++++ << std::endl;
+	std::cout << e << std::endl;
+	return 0;
 }

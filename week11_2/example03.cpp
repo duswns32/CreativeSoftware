@@ -1,63 +1,26 @@
 #include <iostream>
-using namespace std;
 
-class Color {
-private:
-    int r, g, b;
+#include "color3.h"
 
-public:
-    Color(int r = 0, int g = 0, int b = 0)
-        : r(r), g(g), b(b) {}
-
-    Color operator+(const Color& other) const {
-        return Color(r + other.r,
-                     g + other.g,
-                     b + other.b);
-    }
-
-    Color operator-() const {
-        return Color(-r, -g, -b);
-    }
-
-    Color& operator++() {
-        ++r;
-        ++g;
-        ++b;
-        return *this;
-    }
-
-    Color operator++(int) {
-        Color temp = *this;
-        ++r;
-        ++g;
-        ++b;
-        return temp;
-    }
-
-    friend ostream& operator<<(ostream& out, const Color& c);
-};
-
-ostream& operator<<(ostream& out, const Color& c) {
-    out << "r: " << c.r
-        << ", g: " << c.g
-        << ", b: " << c.b;
-    return out;
+std::ostream& operator<<(std::ostream& os, const Color& a) {
+	os << "r: " << a.r_ << ", g: " << a.g_
+		<< ", b: " << a.b_;
+	return os;
 }
 
-int main() {
-    Color a(1, 1, 1), b(2, 2, 2), c;
+int main(void) {
+	Color a(1, 1, 1), b(2, 2, 2), c;
 
-    c = a + b;
-    cout << a << endl;
-    cout << b << endl;
-    cout << c << endl;
+	c.Print();
+	a.operator+(b);
+	a + b;
+	c = a + b;
+	std::cout << c << std::endl;
 
-    c = c + a;
-    cout << c << endl;
-    cout << -c << endl;
-    cout << ++c << endl;
-    cout << c++ << endl;
-    cout << c << endl;
-
-    return 0;
+	std::cout << (-c) << std::endl;
+	std::cout << (++c) << std::endl;
+	std::cout << c << std::endl;
+	std::cout << (c++) << std::endl;
+	std::cout << c << std::endl;
+	return 0;
 }

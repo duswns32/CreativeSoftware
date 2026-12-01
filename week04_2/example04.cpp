@@ -5,8 +5,7 @@ struct point {
 	int y;
 };
 
-void calculate_center_of_points(struct point* ptr, int len, 
-		struct point& output) {
+void calculate_center_of_points(struct point* ptr, int len, struct point& output) {
 	int i;
 	output.x = 0;
 	output.y = 0;

@@ -15,8 +15,7 @@ void print(T* arr, int len) {
 int main(void) {
 	int iarr[] = {10, 3, 8, 1, 2};
 	double darr[] = {3.5, 31.4, -3.2, 10.15};
-	std::string names[] = {"Alice", "Bob", 
-		"Charlie", "David", "Ethan"};
+	std::string names[] = {"Alice", "Bob", "Charlie", "David", "Ethan"};
 
 	print<int>(iarr, 5);
 	print<double>(darr, 4);

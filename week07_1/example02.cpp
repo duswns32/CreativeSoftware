@@ -5,7 +5,7 @@ class TArrayContainer {
 	T* arr_;
 	int size_;
 public:
-	TArrayContainer(T* arr, int size): size_(size) {
+	TArrayContainer(T* arr, int size) : size_(size) {
 		int i;
 		arr_ = new T[size_];
 		for (i = 0; i < size_; i++) {
@@ -28,8 +28,7 @@ public:
 int main(void) {
 	int iarr[] = {10, 3, 8, 1, 2};
 	double darr[] = {3.5, 31.4, -3.2, 10.15};
-	std::string names[] = {"Alice", "Bob", 
-		"Charlie", "David", "Ethan"};
+	std::string names[] = {"Alice", "Bob", "Charlie", "David", "Ethan"};
 
 	TArrayContainer<int> icon(iarr, 5);
 	icon.Print();
